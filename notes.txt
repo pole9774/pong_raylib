@@ -1,0 +1,3 @@
+To run the project in VSCode:
+- Create an empty folder named "build" in the root of the project
+- Press F5 to run
