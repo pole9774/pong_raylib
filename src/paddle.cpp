@@ -25,7 +25,7 @@ void Paddle::LimitMovement()
 
 void Paddle::Draw()
 {
-    DrawRectangleRounded(Rectangle { x, y, width, height }, 0.8, 0, WHITE);
+    DrawRectangleRounded(Rectangle { x, y, width, height }, 0.2, 0, WHITE);
 }
 
 void Paddle::Update(float dt)

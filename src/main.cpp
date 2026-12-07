@@ -42,9 +42,8 @@ int main ()
 
         BeginDrawing();
 
-        ClearBackground(Config::darkGreen);
-        DrawRectangle(0, 0, Config::screenWidth / 2, Config::screenHeight, Config::green);
-        DrawCircle(Config::screenWidth / 2, Config::screenHeight / 2, 150, Config::lightGreen);
+        ClearBackground(Config::darkPurple);
+        DrawRectangle(0, 0, Config::screenWidth / 2, Config::screenHeight, Config::purple);
         DrawLine(Config::screenWidth / 2, 0, Config::screenWidth / 2, Config::screenHeight, WHITE);
 
         ball.Draw();
