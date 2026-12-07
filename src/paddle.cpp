@@ -1,13 +1,14 @@
 #include "paddle.h"
 #include <raylib.h>
+#include "config.h"
 
-Paddle::Paddle(float xParam, float yParam, float widthParam, float heightParam, int speedParam)
+Paddle::Paddle(float xParam, float yParam)
 {
     x = xParam;
     y = yParam;
-    width = widthParam;
-    height = heightParam;
-    speed = speedParam;
+    width = Config::paddleWidth;
+    height = Config::paddleHeight;
+    speed = Config::paddleSpeed;
 }
 
 void Paddle::LimitMovement()

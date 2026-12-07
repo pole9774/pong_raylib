@@ -4,11 +4,11 @@
 
 Ball::Ball()
 {
-    radius = 20;
+    radius = Config::ballRadius;
     x = Config::screenWidth / 2;
     y = Config::screenHeight / 2;
-    speedX = 500;
-    speedY = 500;
+    speedX = Config::ballSpeedX;
+    speedY = Config::ballSpeedY;
 }
 
 void Ball::Draw()
@@ -16,7 +16,7 @@ void Ball::Draw()
     DrawCircle(x, y, radius, Config::yellow);
 }
 
-void Ball::Update(float dt, int& playerScore, int& opponentScore)
+void Ball::Update(float dt)
 {
     x += speedX * dt;
     y += speedY * dt;
@@ -25,6 +25,10 @@ void Ball::Update(float dt, int& playerScore, int& opponentScore)
     {
         speedY *= -1;
     }
+}
+
+void Ball::CheckScore(int &playerScore, int &opponentScore)
+{
     if (x - radius <= 0)
     {
         opponentScore++;

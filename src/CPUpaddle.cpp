@@ -1,7 +1,7 @@
 #include "CPUpaddle.h"
 
-CPUPaddle::CPUPaddle(float xParam, float yParam, float widthParam, float heightParam, int speedParam)
-    : Paddle(xParam, yParam, widthParam, heightParam, speedParam)
+CPUPaddle::CPUPaddle(float xParam, float yParam)
+    : Paddle(xParam, yParam)
 {
 }
 

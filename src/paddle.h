@@ -6,11 +6,11 @@ class Paddle
         void LimitMovement();
 
     public:
-        Paddle(float xParam, float yParam, float widthParam, float heightParam, int speedParam);
+        Paddle(float xParam, float yParam);
         void Draw();
         void Update(float dt);
 
         float x, y;
         float width, height;
-        int speed;
+        float speed;
 };

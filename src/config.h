@@ -11,4 +11,12 @@ namespace Config
     constexpr Color darkGreen = Color { 20, 160, 133, 255 };
     constexpr Color lightGreen = Color { 129, 204, 184, 255 };
     constexpr Color yellow = Color { 243, 213, 91, 255 };
+
+    constexpr float ballRadius = 16.0;
+    constexpr float ballSpeedX = 500.0;
+    constexpr float ballSpeedY = 500.0;
+
+    constexpr float paddleWidth = 25.0;
+    constexpr float paddleHeight = 120.0;
+    constexpr float paddleSpeed = 400.0;
 }

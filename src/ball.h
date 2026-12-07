@@ -5,10 +5,11 @@ class Ball
     public:
         Ball();
         void Draw();
-        void Update(float dt, int& playerScore, int& opponentScore);
+        void Update(float dt);
+        void CheckScore(int& playerScore, int& opponentScore);
         void ResetBall();
 
         float x, y;
-        int speedX, speedY;
-        int radius;
+        float speedX, speedY;
+        float radius;
 };

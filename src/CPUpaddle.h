@@ -5,6 +5,6 @@
 class CPUPaddle: public Paddle
 {
     public:
-        CPUPaddle(float xParam, float yParam, float widthParam, float heightParam, int speedParam);
+        CPUPaddle(float xParam, float yParam);
         void Update(int ballY, float dt);
 };
