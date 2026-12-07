@@ -23,10 +23,10 @@ class Ball
             DrawCircle(x, y, radius, yellow);
         }
 
-        void Update()
+        void Update(float dt)
         {
-            x += speedX;
-            y += speedY;
+            x += speedX * dt;
+            y += speedY * dt;
 
             if (y + radius >= GetScreenHeight() || y - radius <= 0)
             {
@@ -80,15 +80,15 @@ class Paddle
             DrawRectangleRounded(Rectangle { x, y, width, height }, 0.8, 0, WHITE);
         }
 
-        void Update()
+        void Update(float dt)
         {
             if (IsKeyDown(KEY_UP))
             {
-                y -= speed;
+                y -= speed * dt;
             }
             if (IsKeyDown(KEY_DOWN))
             {
-                y += speed;
+                y += speed * dt;
             }
 
             LimitMovement();
@@ -98,15 +98,15 @@ class Paddle
 class CPUPaddle: public Paddle
 {
     public:
-        void Update(int ballY)
+        void Update(int ballY, float dt)
         {
             if (y + height / 2 > ballY)
             {
-                y -= speed;
+                y -= speed * dt;
             }
             if (y + height / 2 <= ballY)
             {
-                y += speed;
+                y += speed * dt;
             }
 
             LimitMovement();
@@ -122,28 +122,30 @@ int main ()
     ball.radius = 20;
     ball.x = screenWidth / 2;
     ball.y = screenHeight / 2;
-    ball.speedX = 8;
-    ball.speedY = 8;
+    ball.speedX = 500;
+    ball.speedY = 500;
 
     Paddle player;
     player.x = 10;
     player.y = screenHeight / 2 - 60;
     player.width = 25;
     player.height = 120;
-    player.speed = 6;
+    player.speed = 400;
 
     CPUPaddle opponent;
     opponent.x = screenWidth - 35;
     opponent.y = screenHeight / 2 - 60;
     opponent.width = 25;
     opponent.height = 120;
-    opponent.speed = 6;
+    opponent.speed = 400;
 
     while (WindowShouldClose() == false)
     {
-        ball.Update();
-        player.Update();
-        opponent.Update(ball.y);
+        float dt = GetFrameTime();
+
+        ball.Update(dt);
+        player.Update(dt);
+        opponent.Update(ball.y, dt);
 
         if (CheckCollisionCircleRec(Vector2 { ball.x, ball.y }, ball.radius, Rectangle { player.x, player.y, player.width, player.height }))
         {
