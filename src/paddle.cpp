@@ -17,15 +17,15 @@ void Paddle::LimitMovement()
     {
         y = 0;
     }
-    if (y + height >= GetScreenHeight())
+    if (y + height >= Config::screenHeight)
     {
-        y = GetScreenHeight() - height;
+        y = Config::screenHeight - height;
     }
 }
 
 void Paddle::Draw()
 {
-    DrawRectangleRounded(Rectangle { x, y, width, height }, 0.2, 0, WHITE);
+    DrawRectangleRounded(Rectangle { x, y, width, height }, 0.3, 0, WHITE);
 }
 
 void Paddle::Update(float dt)
