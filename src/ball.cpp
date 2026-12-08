@@ -7,8 +7,8 @@ Ball::Ball()
     radius = Config::ballRadius;
     x = Config::screenWidth / 2;
     y = Config::screenHeight / 2;
-    speedX = Config::ballSpeedX;
-    speedY = Config::ballSpeedY;
+    speedX = Config::ballSpeed;
+    speedY = 0;
 }
 
 void Ball::Draw()
@@ -21,8 +21,15 @@ void Ball::Update(float dt)
     x += speedX * dt;
     y += speedY * dt;
 
-    if (y + radius >= GetScreenHeight() || y - radius <= 0)
+    if (y - radius <= 0)
     {
+        y = radius;
+        speedY *= -1;
+    }
+
+    if (y + radius >= GetScreenHeight())
+    {
+        y = GetScreenHeight() - radius;
         speedY *= -1;
     }
 }
@@ -47,6 +54,6 @@ void Ball::ResetBall()
     y = GetScreenHeight() / 2;
 
     int speedChoices[2] = { -1, 1 };
-    speedX *= speedChoices[GetRandomValue(0, 1)];
-    speedY *= speedChoices[GetRandomValue(0, 1)];
+    speedX = speedChoices[GetRandomValue(0, 1)] * Config::ballSpeed;
+    speedY = 0;
 }

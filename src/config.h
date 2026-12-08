@@ -16,10 +16,9 @@ namespace Config
     constexpr Color lightPurple = Color { 130, 103, 171, 255 };
 
     constexpr float ballRadius = 12.0;
-    constexpr float ballSpeedX = 500.0;
-    constexpr float ballSpeedY = 500.0;
+    constexpr float ballSpeed = 800.0;
 
-    constexpr float paddleWidth = 25.0;
+    constexpr float paddleWidth = 20.0;
     constexpr float paddleHeight = 120.0;
-    constexpr float paddleSpeed = 400.0;
+    constexpr float paddleSpeed = 500.0;
 }
